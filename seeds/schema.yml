@@ -1,0 +1,62 @@
+version: 2
+
+seeds:
+  - name: crm_accounts
+    description: "Synthetic CRM account table (Salesforce-like)."
+    columns:
+      - name: account_id
+        tests: [not_null, unique]
+  - name: crm_opportunities
+    description: "Synthetic CRM opportunities / pipeline."
+    columns:
+      - name: opportunity_id
+        tests: [not_null, unique]
+      - name: account_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('crm_accounts')
+              field: account_id
+  - name: users
+    description: "Synthetic product users mapped to accounts."
+    columns:
+      - name: user_id
+        tests: [not_null, unique]
+      - name: account_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('crm_accounts')
+              field: account_id
+  - name: events
+    description: "Synthetic product events."
+    columns:
+      - name: event_id
+        tests: [not_null, unique]
+      - name: user_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('users')
+              field: user_id
+      - name: event_type
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['login','project_created','deploy','integration_connected','invite_sent','billing_viewed','error']
+  - name: billing_invoices
+    description: "Synthetic billing invoices."
+    columns:
+      - name: invoice_id
+        tests: [not_null, unique]
+      - name: account_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('crm_accounts')
+              field: account_id
+      - name: status
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['paid','open','void']

@@ -1,0 +1,7 @@
+lovable_gtm_poc:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: lovable_gtm_poc.duckdb
+      threads: 4

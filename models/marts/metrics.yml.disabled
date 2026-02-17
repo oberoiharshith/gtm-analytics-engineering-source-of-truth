@@ -1,0 +1,24 @@
+version: 2
+
+metrics:
+  - name: weekly_active_accounts
+    label: Weekly Active Accounts
+    model: ref('fct_product_usage_daily')
+    description: "Accounts with at least 5 logins in a given week."
+    calculation_method: count_distinct
+    expression: account_id
+    timestamp: date_day
+    time_grains: [week, month]
+    dimensions: [account_id]
+    filters:
+      - field: logins
+        operator: ">="
+        value: 5
+
+  - name: daily_deploys
+    label: Daily Deploys
+    model: ref('fct_product_usage_daily')
+    calculation_method: sum
+    expression: deploys
+    timestamp: date_day
+    time_grains: [day, week, month]

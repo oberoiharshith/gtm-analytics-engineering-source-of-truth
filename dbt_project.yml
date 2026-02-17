@@ -1,0 +1,19 @@
+name: lovable_gtm_poc
+version: '1.0.0'
+config-version: 2
+
+profile: lovable_gtm_poc
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+analysis-paths: ["analysis"]
+test-paths: ["tests"]
+
+models:
+  lovable_gtm_poc:
+    +materialized: view
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

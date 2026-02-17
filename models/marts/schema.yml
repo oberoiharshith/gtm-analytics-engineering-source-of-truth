@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: dim_account
+    description: "Source-of-truth account dimension combining CRM + derived health signals."
+    columns:
+      - name: account_id
+        tests: [not_null, unique]
+  - name: fct_product_usage_daily
+    description: "Daily product usage facts by account."
+    columns:
+      - name: date_day
+        tests: [not_null]
+      - name: account_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_account')
+              field: account_id
+  - name: fct_sales_pipeline
+    description: "Pipeline by account and stage."
+    columns:
+      - name: account_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_account')
+              field: account_id
+  - name: fct_revenue_monthly
+    description: "Monthly invoiced revenue by account."
+    columns:
+      - name: invoice_month
+        tests: [not_null]
+      - name: account_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_account')
+              field: account_id

@@ -1,0 +1,6 @@
+POC summary (1 paragraph)
+- Built dbt models that unify CRM + product usage + billing into a GTM source of truth (account health, daily usage, pipeline, revenue).
+- Added tests for keys, relationships, and accepted values to show governance and reliability.
+- Included a small Python automation that outputs an 'enriched leads' CSV for CRM workflows (tiering + next action), plus a rep prioritization query.
+
+If you want, attach the zip and mention the 3 commands to run: dbt seed, dbt build, python scripts/enrich_crm.py
