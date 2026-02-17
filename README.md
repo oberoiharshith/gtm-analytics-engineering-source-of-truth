@@ -1,4 +1,5 @@
-# Lovable GTM Analytics Engineer POC (dbt + DuckDB)
+# GTM Analytics Engineering Source-of-Truth POC (dbt + DuckDB)
+
 
 This is a small, runnable POC that mirrors the job description:
 - Clean staging + reliable gold models (source of truth for GTM metrics)
@@ -40,7 +41,7 @@ python scripts/enrich_crm.py --db-path lovable_gtm_poc.duckdb --out outputs/enri
 - `analysis/rep_view.sql` : example rep-facing query
 - `docs/quality_report.md` and `docs/executive_one_pager.md`
 
-## Notes on productionizing for Lovable
+## ## Notes on productionizing on a warehouse (Snowflake / BigQuery / Databricks)
 If this were wired to real systems (Snowflake/BigQuery/Databricks), the same model layout applies:
 - swap the adapter/profile
 - replace seeds with sources + ingestion tables
